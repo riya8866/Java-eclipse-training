@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Employee CRUD App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .btn {
+            display: inline-block;
+            background-color: black;
+            color: white;
+            padding: 8px 16px;
+            margin: 4px 0;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #333;
+        }
+        input[type="text"] {
+            margin: 4px 0;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employee CRUD Application</h1>
+
+    <h2>Add Employee</h2>
+    <form action="add" method="post">
+        Emp No: <input type="text" name="empNo"><br>
+        Name: <input type="text" name="empName"><br>
+        Salary: <input type="text" name="empSal"><br>
+        <input type="submit" value="Add Employee" class="btn">
+    </form>
+
+    <h2>Update Employee</h2>
+    <form action="update" method="post">
+        Emp No: <input type="text" name="empNo"><br>
+        New Name: <input type="text" name="empName"><br>
+        New Salary: <input type="text" name="empSal"><br>
+        <input type="submit" value="Update Employee" class="btn">
+    </form>
+
+    <h2>Delete Employee</h2>
+    <form action="delete" method="post">
+        Emp No: <input type="text" name="empNo"><br>
+        <input type="submit" value="Delete Employee" class="btn">
+    </form>
+
+    <h2>Find Employee</h2>
+    <form action="find" method="post">
+        Emp No: <input type="text" name="empNo"><br>
+        <input type="submit" value="Find Employee" class="btn">
+    </form>
+
+    <h2>View All Employees</h2>
+    <a href="view" class="btn">View All Employees</a>
+</body>
+</html>

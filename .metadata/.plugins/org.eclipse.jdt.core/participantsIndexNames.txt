@@ -1,0 +1,7 @@
+INDEX VERSION 1.131
+D:\code\training\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1987201385.index
+\MyJspSite\src\main\java
+D:\code\training\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\691271033.index
+\CrudJsp\src\main\java
+D:\code\training\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1819585658.index
+\JSTL\src\main\java

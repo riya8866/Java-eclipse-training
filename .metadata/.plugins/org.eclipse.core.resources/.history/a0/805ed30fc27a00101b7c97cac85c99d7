@@ -1,0 +1,65 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+@WebServlet("/addEmployee")
+public class AddEmployee extends HttpServlet {
+    private EmployeeDao dao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            dao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("Failed to init DAO", e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        out.println("<h3>Add Employee</h3>");
+        out.println("<form method='post' action='" + base + "/add'>");
+        out.println("Emp No: <input type='number' name='empNo' required><br>");
+        out.println("Name: <input type='text' name='empName' required><br>");
+        out.println("Salary: <input type='number' step='0.01' name='empSal' required><br>");
+        out.println("<input type='submit' value='Add'>");
+        out.println("</form>");
+        out.println("<br><a href='" + base + "/home'>Back to Home</a> | ");
+        out.println("<a href='" + base + "/view'>View All</a>");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo"));
+            String name = req.getParameter("empName");
+            double sal = Double.parseDouble(req.getParameter("empSal"));
+
+            String msg = dao.addRecord(new Employee(empNo, name, sal));
+            out.println("<p>" + msg + "</p>");
+        } catch (SQLException | NumberFormatException e) {
+            out.println("<p style='color:red'>Error: " + e.getMessage() + "</p>");
+        }
+        out.println("<br><a href='" + base + "/home'>Home</a> | ");
+        out.println("<a href='" + base + "/add'>Add More</a> | ");
+        out.println("<a href='" + base + "/view'>View All</a>");
+    }
+}

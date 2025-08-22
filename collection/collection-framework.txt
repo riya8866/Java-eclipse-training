@@ -1,0 +1,32 @@
+Collection framework
+====================
+Our program will use this framework to store and manage objects in memory
+
+The Collection Framework in Java is a set of classes and interfaces that implement commonly reusable data structures. It is part of java.util package and provides powerful features/methods to store, retrieve, and manipulate data/objects efficiently.
+
+Collection framework provides methods to perform following taks
+1. Storing objects
+2. Removing objects
+3. Searching objects
+4. Iterating objects
+5. Sorting objects
+etc
+Remember every collection(list,set and queue) are iterable
+
+
+What is collection?
+It is group of objects
+Collection itself is an object
+
+What is framework?
+A framework is a ready-made architecture that provides reusable code, design patterns, and tools to reduce the amount of code a developer has to write manually.
+
+Note: Collection framework was introduced in JDK1.2 and it was made generics in JDK1.5 
+
+
+
+
+
+
+
+

@@ -1,0 +1,93 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.train.basic.model.Employee" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee - List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+        th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: center; }
+        th { background-color: #f5f5f5; }
+        .btn { padding: 6px 12px; border: none; border-radius: 4px; color: #fff; cursor: pointer; }
+        .btn-blue  { background-color: #1565c0; }  /* Fetch */
+        .btn-green { background-color: #2e7d32; }  /* Update */
+        .btn-red   { background-color: #c62828; }  /* Delete */
+        .btn-black { background-color: #000; }     /* Add */
+        .inline { display:inline; margin:0; }
+        .top { display:flex; gap:10px; align-items:center; }
+        .flash-ok { color: #1b5e20; margin: 8px 0; }
+        .flash-err { color: #b71c1c; margin: 8px 0; }
+    </style>
+</head>
+<body>
+<h2>All Employees</h2>
+
+<!-- Flash messages moved from session -->
+<%
+    Object ok = request.getAttribute("flashSuccess");
+    Object err = request.getAttribute("flashError");
+    if (ok != null) { %><div class="flash-ok"><%= ok %></div><% }
+    if (err != null) { %><div class="flash-err"><%= err %></div><% }
+%>
+
+<div class="top">
+    <form action="<%= request.getContextPath() %>/EmployeeServlet" method="get" class="inline">
+        <input type="hidden" name="action" value="view">
+        <button type="submit" class="btn btn-blue">Fetch Data</button>
+    </form>
+    <form action="<%= request.getContextPath() %>/index.jsp" method="get" class="inline">
+        <button type="submit" class="btn btn-black">Add New</button>
+    </form>
+</div>
+
+<%
+    List<Employee> list = (List<Employee>) request.getAttribute("list");
+    if (list == null || list.isEmpty()) {
+%>
+    <p>No records found.</p>
+<%
+    } else {
+%>
+<table>
+    <tr>
+        <th>Emp No</th>
+        <th>Emp Name</th>
+        <th>Emp Salary</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+    <%
+        for (Employee emp : list) {
+    %>
+    <tr>
+        <td><%= emp.getEmpNo() %></td>
+        <td><%= emp.getEmpName() %></td>
+        <td><%= emp.getEmpSal() %></td>
+
+        <!-- Update (GET to edit) -->
+        <td>
+            <form action="<%= request.getContextPath() %>/EmployeeServlet" method="get" class="inline">
+                <input type="hidden" name="action" value="edit" />
+                <input type="hidden" name="empNo" value="<%= emp.getEmpNo() %>" />
+                <button type="submit" class="btn btn-green">Update</button>
+            </form>
+        </td>
+
+        <!-- Delete (POST) -->
+        <td>
+            <form action="<%= request.getContextPath() %>/EmployeeServlet" method="post" class="inline"
+                  onsubmit="return confirm('Delete employee <%= emp.getEmpNo() %>?');">
+                <input type="hidden" name="action" value="delete" />
+                <input type="hidden" name="empNo" value="<%= emp.getEmpNo() %>" />
+                <button type="submit" class="btn btn-red">Delete</button>
+            </form>
+        </td>
+    </tr>
+    <% } %>
+</table>
+<% } %>
+
+</body>
+</html>

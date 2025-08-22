@@ -1,0 +1,53 @@
+<%@ page import="java.util.List, com.train.basic.model.Employee" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee CRUD</title>
+</head>
+<body>
+    <h2>Add Employee</h2>
+    <form action="EmployeeServlet" method="post">
+        <input type="hidden" name="action" value="add">
+        <label>Emp No:</label>
+        <input type="text" name="empNo" required><br>
+        <label>Emp Name:</label>
+        <input type="text" name="empName" required><br>
+        <label>Emp Salary:</label>
+        <input type="text" name="empSal" required><br>
+        <button type="submit">Save Record</button>
+    </form>
+
+    <br>
+    <a href="EmployeeServlet?action=view">Fetch Data</a>
+
+    <%
+        List<Employee> list = (List<Employee>) request.getAttribute("list");
+        if (list != null) {
+    %>
+    <h2>All Employees</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Emp No</th>
+            <th>Emp Name</th>
+            <th>Emp Salary</th>
+            <th>Action</th>
+        </tr>
+        <%
+            for (Employee emp : list) {
+        %>
+        <tr>
+            <td><%= emp.getEmpNo() %></td>
+            <td><%= emp.getEmpName() %></td>
+            <td><%= emp.getEmpSal() %></td>
+            <td>
+                <a href="EmployeeServlet?action=delete&empNo=<%= emp.getEmpNo() %>">Delete</a> |
+                <a href="EmployeeServlet?action=edit&empNo=<%= emp.getEmpNo() %>">Update</a>
+            </td>
+        </tr>
+        <% } %>
+    </table>
+    <% } %>
+
+    <br>
+</body>
+</html>

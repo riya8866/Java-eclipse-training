@@ -1,0 +1,57 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+@WebServlet("/delete")
+public class DeleteEmployee extends HttpServlet {
+    private EmployeeDao dao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            dao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("Failed to init DAO", e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        out.println("<h3>Delete Employee</h3>");
+        out.println("<form method='post' action='" + base + "/delete'>");
+        out.println("Emp No: <input type='number' name='empNo' required> ");
+        out.println("<input type='submit' value='Delete'>");
+        out.println("</form>");
+        out.println("<br><a href='" + base + "/home'>Home</a>");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo"));
+            String msg = dao.deleteRecord(empNo);
+            out.println("<p>" + msg + "</p>");
+        } catch (SQLException | NumberFormatException e) {
+            out.println("<p style='color:red'>Error: " + e.getMessage() + "</p>");
+        }
+        out.println("<br><a href='" + base + "/home'>Home</a> | <a href='" + base + "/view'>View All</a>");
+    }
+}

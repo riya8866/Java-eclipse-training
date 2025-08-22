@@ -1,0 +1,4 @@
+LinkedList class
+===============
+It is implementation of List and Deque interfaces
+It creates and uses doubly linked list to keep elements

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee CRUD</title>
+    <style>
+        button { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; }
+        .black { background-color: black; color: white; }
+        .blue { background-color: blue; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Add Employee</h2>
+    <form action="EmployeeServlet" method="post">
+        <input type="hidden" name="action" value="add">
+        <label>Emp No:</label><input type="text" name="empNo" required><br>
+        <label>Emp Name:</label><input type="text" name="empName" required><br>
+        <label>Emp Salary:</label><input type="text" name="empSal" required><br><br>
+        <button type="submit" class="black">Add Employee</button>
+    </form>
+
+    <br>
+    <form action="EmployeeServlet" method="get">
+        <input type="hidden" name="action" value="view">
+        <button type="submit" class="blue">Fetch Data</button>
+    </form>
+</body>
+</html>

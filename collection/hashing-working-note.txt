@@ -1,0 +1,6 @@
+HashSet working
+===============
+As we know HashSet uses HashMap to keep elements
+HashMap invokes following two methods of Object class to keeps elements in buckets(It is an array of type node. Initial capacity is 16 and loadfactor is 0.75)
+1. public int hashCode()
+2. public boolean equals(Object obj)

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean name="tb" class="com.shiksha.basic.beans.AppBean" autowire="byType">
+<property name="empName" value="Amit" ></property>
+
+</bean>
+<!-- bean definitions here -->
+<bean name ="address" class="com.shiksha.basic.beans.Address">
+<property name="houseNo"  value="199">
+</property>
+<property name="houseBlock" value="e"></property>
+<property name="pinCode" value="999999"></property>
+</bean>
+
+</beans>
+

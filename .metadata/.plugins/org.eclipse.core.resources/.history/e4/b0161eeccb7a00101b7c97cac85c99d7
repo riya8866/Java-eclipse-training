@@ -1,0 +1,16 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<jsp:useBean id="employee" type="com.train.basic.model.Employee" scope="request" />
+<html>
+<head>
+    <title>Update Employee</title>
+</head>
+<body>
+<h2>Update Employee</h2>
+<form action="EmployeeServlet?action=update" method="post">
+    Emp No: <input type="text" name="empNo" value="${employee.empNo}" readonly><br><br>
+    Name: <input type="text" name="empName" value="${employee.empName}" required><br><br>
+    Salary: <input type="text" name="empSal" value="${employee.empSal}" required><br><br>
+    <input type="submit" value="Update Employee">
+</form>
+</body>
+</html>

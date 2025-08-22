@@ -1,0 +1,28 @@
+List interface
+==============
+It is a child of Collection interface. Implementations(ArrayList, LinkedList, and Vector) of this interface are known as list collections
+
+Key features of list collection
+1. It is an ordered collection
+2. It allows duplicacy of elements(objects)
+3. It allows multiple null
+4. It has methods to store, access and manipulate elements by using index.Few methods are as follows
+   a. void add(int index,E element)
+   b. E remove(int index)
+   c. E get(int index)
+   d. E set(int index,E element)
+   etc
+List interface has following three implementation classes
+1. ArrayList class
+2. LinkedList class
+3. Vector class
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+<%@ page import="java.util.*, com.train.basic.model.Employee" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Employees</title>
+</head>
+<body>
+    <h2>Employee List</h2>
+    <table border="1">
+        <tr>
+            <th>Emp No</th><th>Emp Name</th><th>Emp Salary</th><th>Remove</th><th>Modify</th>
+        </tr>
+        <%
+            List<Employee> list = (List<Employee>) request.getAttribute("list");
+            if (list != null) {
+                for (Employee emp : list) {
+        %>
+        <tr>
+            <td><%= emp.getEmpNo() %></td>
+            <td><%= emp.getEmpName() %></td>
+            <td><%= emp.getEmpSal() %></td>
+            <td><a href="EmployeeServlet?action=delete&empNo=<%= emp.getEmpNo() %>">Delete</a></td>
+            <td><a href="EmployeeServlet?action=edit&empNo=<%= emp.getEmpNo() %>">Update</a></td>
+        </tr>
+        <%      }
+            }
+        %>
+    </table>
+    <br>
+    <a href="index.jsp">Back to Home</a>
+</body>
+</html>

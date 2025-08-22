@@ -1,0 +1,30 @@
+Collection framework
+====================
+It is used to store elements,manage elements and access elements efficiently
+It provides:
+1. Collection interface
+2. Map interface
+
+Collection interface
+====================
+It has several useful methods.Few of them are as follows
+1. boolean add(E element):Appends element
+2. boolean remove(E element):Removes specified element
+3. boolean contaains(E element)
+4. int size()
+5. boolean isEmpty()
+6. void clear()
+7. boolean addAll(Collection c)
+8. boolean removeAll(Collection c)
+9. boolean reatinAll(Collection c)
+10. Iterator iterator()
+
+
+
+
+
+
+
+
+
+

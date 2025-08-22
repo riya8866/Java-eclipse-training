@@ -1,0 +1,8 @@
+Childs of Collection interface
+==============================
+It has following three chid/sub interfaces
+1. List interface
+2. Set interface
+3. Queue interface
+
+

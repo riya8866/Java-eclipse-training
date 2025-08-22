@@ -1,0 +1,40 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.*;
+
+public class FindEmployee extends HttpServlet {
+    private EmployeeDaoImpl dao = new EmployeeDaoImpl();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        out.println("<h2>Find Employee</h2>");
+        out.println("<form method='post' action='find'>");
+        out.println("Employee No: <input type='text' name='empNo'><br>");
+        out.println("<input type='submit' value='Search'>");
+        out.println("</form>");
+        out.println("<a href='home'>Back to Home</a>");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        int empNo = Integer.parseInt(req.getParameter("empNo"));
+        Employee e = dao.findRecord(empNo);
+
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        if(e != null) {
+            out.println("<p>Employee Found: " + e.getEmpName() + " , Salary: " + e.getEmpSal() + "</p>");
+        } else {
+            out.println("<p>Employee not found.</p>");
+        }
+        out.println("<a href='home'>Back to Home</a>");
+    }
+}

@@ -1,0 +1,160 @@
+package com.train.basic.controller;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet; // Tomcat 9 uses javax.*
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+@WebServlet("/EmployeeServlet") // Robust, simple mapping
+public class EmployeeServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    private EmployeeDao employeeDao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            employeeDao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("Failed to initialize EmployeeDaoImpl", e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        String action = req.getParameter("action");
+        if (action == null) action = "index";
+
+        switch (action) {
+            case "view":
+                handleView(req, resp);
+                break;
+            case "edit":
+                handleEdit(req, resp);
+                break;
+            default:
+                // Show add page (index.jsp)
+                forward(req, resp, "/index.jsp");
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        String action = req.getParameter("action");
+        if (action == null) action = "";
+
+        try {
+            switch (action) {
+                case "add":
+                    handleAdd(req, resp);
+                    return; // handled via redirect
+                case "update":
+                    handleUpdate(req, resp);
+                    return;
+                case "delete":
+                    handleDelete(req, resp);
+                    return;
+                default:
+                    // If unknown, just show list
+                    resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+            }
+        } catch (SQLException ex) {
+            // Put error and bounce to list
+            req.getSession().setAttribute("flashError", ex.getMessage());
+            resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+        }
+    }
+
+    private void handleAdd(HttpServletRequest req, HttpServletResponse resp) throws IOException, SQLException {
+        int empNo = Integer.parseInt(req.getParameter("empNo").trim());
+        String empName = req.getParameter("empName").trim();
+        double empSal = Double.parseDouble(req.getParameter("empSal").trim());
+
+        Employee e = new Employee(empNo, empName, empSal);
+        String msg = employeeDao.addRecord(e);
+        req.getSession().setAttribute("flashSuccess", msg);
+        resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+    }
+
+    private void handleUpdate(HttpServletRequest req, HttpServletResponse resp) throws IOException, SQLException {
+        int empNo = Integer.parseInt(req.getParameter("empNo").trim());
+        String empName = req.getParameter("empName").trim();
+        double empSal = Double.parseDouble(req.getParameter("empSal").trim());
+
+        String msg = employeeDao.updateRecord(new Employee(empNo, empName, empSal));
+        req.getSession().setAttribute("flashSuccess", msg);
+        resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+    }
+
+    private void handleDelete(HttpServletRequest req, HttpServletResponse resp) throws IOException, SQLException {
+        int empNo = Integer.parseInt(req.getParameter("empNo").trim());
+        String msg = employeeDao.deleteRecord(empNo);
+        req.getSession().setAttribute("flashSuccess", msg);
+        resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+    }
+
+    private void handleView(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            List<Employee> list = employeeDao.findAllRecord();
+            req.setAttribute("list", list);
+
+            // Move flash messages from session to request once
+            moveFlashToRequest(req);
+
+            forward(req, resp, "/view.jsp");
+        } catch (SQLException e) {
+            req.setAttribute("error", e.getMessage());
+            forward(req, resp, "/view.jsp");
+        }
+    }
+
+    private void handleEdit(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo").trim());
+            Employee employee = employeeDao.findRecord(empNo);
+            if (employee == null) {
+                req.getSession().setAttribute("flashError", "Employee not found for empNo=" + empNo);
+                resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+                return;
+            }
+            req.setAttribute("employee", employee);
+            forward(req, resp, "/update.jsp");
+        } catch (SQLException | NumberFormatException e) {
+            req.getSession().setAttribute("flashError", e.getMessage());
+            resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+        }
+    }
+
+    private void forward(HttpServletRequest req, HttpServletResponse resp, String path)
+            throws ServletException, IOException {
+        RequestDispatcher rd = req.getRequestDispatcher(path);
+        rd.forward(req, resp);
+    }
+
+    private void moveFlashToRequest(HttpServletRequest req) {
+        Object ok = req.getSession().getAttribute("flashSuccess");
+        Object err = req.getSession().getAttribute("flashError");
+        if (ok != null) {
+            req.setAttribute("flashSuccess", ok);
+            req.getSession().removeAttribute("flashSuccess");
+        }
+        if (err != null) {
+            req.setAttribute("flashError", err);
+            req.getSession().removeAttribute("flashError");
+        }
+    }
+}

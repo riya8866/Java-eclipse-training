@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee CRUD</title>
+</head>
+<body>
+    <h2>Add Employee</h2>
+    <form action="EmployeeServlet" method="post">
+        <input type="hidden" name="action" value="add">
+        <label>Emp No:</label><input type="text" name="empNo" required><br>
+        <label>Emp Name:</label><input type="text" name="empName" required><br>
+        <label>Emp Salary:</label><input type="text" name="empSal" required><br>
+        <button type="submit">Save Record</button>
+    </form>
+
+    <br>
+    <a href="EmployeeServlet?action=view">Fetch Data</a>
+</body>
+</html>

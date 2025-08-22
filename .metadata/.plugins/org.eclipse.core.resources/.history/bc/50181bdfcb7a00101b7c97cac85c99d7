@@ -1,0 +1,10 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head>
+    <title>Employee CRUD</title>
+</head>
+<body>
+<h2>Welcome to Employee CRUD</h2>
+<a href="EmployeeServlet?action=view">View Employees</a>
+</body>
+</html>

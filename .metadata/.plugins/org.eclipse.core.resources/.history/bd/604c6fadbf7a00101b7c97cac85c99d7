@@ -1,0 +1,30 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.*;
+import java.util.*;
+
+public class ViewEmployee extends HttpServlet {
+    private EmployeeDaoImpl dao = new EmployeeDaoImpl();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        List<Employee> employees = dao.viewAllRecords();
+
+        out.println("<h2>All Employees</h2>");
+        out.println("<table border='1'>");
+        out.println("<tr><th>Emp No</th><th>Name</th><th>Salary</th></tr>");
+        for(Employee e : employees) {
+            out.println("<tr><td>"+e.getEmpNo()+"</td><td>"+e.getEmpName()+"</td><td>"+e.getEmpSal()+"</td></tr>");
+        }
+        out.println("</table>");
+        out.println("<a href='home'>Back to Home</a>");
+    }
+}

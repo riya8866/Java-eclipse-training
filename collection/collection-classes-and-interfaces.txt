@@ -1,0 +1,30 @@
+Key Concepts
+===========
+1)Collection:
+A collection is an object that represents a group of elements (objects).
+Think of it like a container that holds multiple items.
+
+2)Framework:
+A framework is a set of interfaces and classes that provide a standard way to handle collections.
+
+
+Core Interfaces of the Collection Framework
+-------------------------------------------
+1)Collection interface
+2)Set interface
+3)Queue interface
+4)List interface
+5)Map interface
+Map interface is part of collection framework but it is not a collection
+
+Key Classes
+============
+1)ArrayList – resizable array, fast random access.
+2)LinkedList – doubly linked list, better for insertions/deletions.
+3)HashSet – no duplicates, no order.
+4)PriorityQueue class
+5)TreeSet – sorted set.
+6)HashMap – stores key-value pairs, allows null keys.
+7)TreeMap – sorted map by keys.
+8)Vector class
+etc

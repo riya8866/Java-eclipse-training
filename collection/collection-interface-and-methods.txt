@@ -1,0 +1,105 @@
+Collection interface
+====================
+It provides the basic operations/methods to all collections(set, queue and list)for working with groups of objects, such as adding, removing, and checking for elements/object.
+Few methods of Collection interface are as follows
+
+1. boolean add(E arg):Adds an element to the collection
+collection=[];
+collection.add("Amit");
+collection.add("Manoj");
+collection.add("Kapil");
+collection=["Amit","Manoj","Kapil"];
+
+2. boolean addAll(Collection c):Add all elements from another collection in the current collection
+collection1=["Amit","Manoj","Kapil"];
+collection2=[];
+collection2.add("Rakesh");
+collection2.add("Imran");
+collection2.addAll(collection1);
+collection2=["Rakesh","Imran","Amit","Manoj","Kapil"];
+
+3. boolean remove(E arg):Removes given element from the collection(if element exists)
+collection=["Amit","Manoj","Kapil"];
+boolean res=collection.remove("Amit");
+sop(res);
+collection=["Manoj","Kapil"];
+
+4. boolean removeAll(Collection c):Removes all elements of existing collection from current collection
+collection1=["Amit","Manoj","Kapil"];
+collection2=["Rakesh","Imran","Amit","Manoj","Kapil"];
+collection2.removeAll(collection1);
+collection2=["Rakesh","Imran"];
+
+5. boolean retainAll(Collection c):Removes all elements of current collection except collection that is passed as argument
+collection1=["Amit","Manoj","Kapil"];
+collection2=["Rakesh","Imran"];
+collection3=["Suman","Atul","Pankaj","Rakesh","Imran","Amit","Manoj","Kapil"];
+collection3.retainAll(collection1);
+collection3=["Amit","Manoj","Kapil"];
+
+6. boolean contains(E arg):Checks if the collection contains given element
+collection=["Amit","Manoj","Kapil"];
+sop(collection.contains("Manoj"));//true
+sop(collection.contains("Rehan"));//false
+
+7. void clear():Removes all elements from the invoking collection
+collection=["Amit","Manoj","Kapil"];
+collection.clear();
+collection=[]
+
+8. boolean isEmpty():Checks if the collection is empty
+collection=["Amit","Manoj","Kapil"];
+sop(collection.isEmpty());//false
+collection=[];
+sop(collection.isEmpty());//true
+
+9. Iterator iterator():It is a method of Iterable interface. It returns an object of Iterator interface. Iterator interface is used to iterate each element of collection one by one
+collection=["Amit","Manoj","Kapil"];
+Iterator<String> itr=collection.iterator();
+while(itr.hasNext())
+{
+  sop(itr.next());
+}
+
+etc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

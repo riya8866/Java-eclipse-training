@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+        "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+
+<beans>
+<bean name="tb" class="com.basic.beans.TestBean">
+<property name="empNo" value="20"></property>
+<property name="empName" value ="Shiksha "></property>
+<property name="empSal" value="7000.00" ></property>
+</bean>
+<!-- bean definitions here -->
+  <constructor-arg value="101"></constructor-arg>
+  <constructor-arg value="Sumit"></constructor-arg>
+  <constructor-arg value="1299.88"></constructor-arg>
+  
+</beans>

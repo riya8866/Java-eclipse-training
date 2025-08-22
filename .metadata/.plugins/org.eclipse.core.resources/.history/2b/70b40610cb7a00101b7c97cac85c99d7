@@ -1,0 +1,123 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+public class EmployeeServlet extends HttpServlet {
+    private EmployeeDao dao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            dao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        try {
+            switch (action) {
+                case "view":
+                    viewEmployees(request, response);
+                    break;
+                case "delete":
+                    deleteEmployee(request, response);
+                    break;
+                case "edit":
+                    showEditForm(request, response);
+                    break;
+                case "find":
+                    findEmployee(request, response);
+                    break;
+                default:
+                    response.sendRedirect("index.jsp");
+                    break;
+            }
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        try {
+            switch (action) {
+                case "add":
+                    addEmployee(request, response);
+                    break;
+                case "update":
+                    updateEmployee(request, response);
+                    break;
+            }
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+    }
+
+    private void addEmployee(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Integer empNo = Integer.parseInt(request.getParameter("empNo"));
+        String empName = request.getParameter("empName");
+        Double empSal = Double.parseDouble(request.getParameter("empSal"));
+
+        Employee emp = new Employee(empNo, empName, empSal);
+        dao.addRecord(emp);
+
+        response.sendRedirect("EmployeeServlet?action=view");
+    }
+
+    private void viewEmployees(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        List<Employee> list = dao.findAllRecord();
+        request.setAttribute("list", list);
+        RequestDispatcher rd = request.getRequestDispatcher("view.jsp");
+        rd.forward(request, response);
+    }
+
+    private void deleteEmployee(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Integer empNo = Integer.parseInt(request.getParameter("empNo"));
+        dao.deleteRecord(empNo);
+        response.sendRedirect("EmployeeServlet?action=view");
+    }
+
+    private void showEditForm(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Integer empNo = Integer.parseInt(request.getParameter("empNo"));
+        Employee existingEmp = dao.findRecord(empNo);
+        request.setAttribute("employee", existingEmp);
+        RequestDispatcher rd = request.getRequestDispatcher("update.jsp");
+        rd.forward(request, response);
+    }
+
+    private void updateEmployee(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Integer empNo = Integer.parseInt(request.getParameter("empNo"));
+        String empName = request.getParameter("empName");
+        Double empSal = Double.parseDouble(request.getParameter("empSal"));
+
+        Employee emp = new Employee(empNo, empName, empSal);
+        dao.updateRecord(emp);
+
+        response.sendRedirect("EmployeeServlet?action=view");
+    }
+
+    private void findEmployee(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Integer empNo = Integer.parseInt(request.getParameter("empNo"));
+        Employee emp = dao.findRecord(empNo);
+
+        request.setAttribute("employee", emp);
+        RequestDispatcher rd = request.getRequestDispatcher("find.jsp");
+        rd.forward(request, response);
+    }
+}

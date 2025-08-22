@@ -1,0 +1,36 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .form-container { width: 300px; margin: auto; }
+        input { width: 100%; padding: 8px; margin: 8px 0; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-size: 16px; margin: 5px; }
+        .btn-add { background-color: black; }
+        .btn-fetch { background-color: blue; }
+    </style>
+</head>
+<body>
+    <h2>Employee Management System</h2>
+
+    <!-- Add Employee Form -->
+    <div class="form-container">
+        <form action="EmployeeServlet" method="post">
+            <input type="hidden" name="action" value="insert">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="country" placeholder="Country" required>
+            <button type="submit" class="btn btn-add">Add Employee</button>
+        </form>
+    </div>
+
+    <!-- Fetch Employees -->
+    <form action="EmployeeServlet" method="get">
+        <input type="hidden" name="action" value="view">
+        <button type="submit" class="btn btn-fetch">Fetch Data</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,67 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+@WebServlet("/findEmployee")
+public class FindEmployee extends HttpServlet {
+    private EmployeeDao dao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            dao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("Failed to init DAO", e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        out.println("<h3>Find Employee</h3>");
+        out.println("<form method='post' action='" + base + "/find'>");
+        out.println("Emp No: <input type='number' name='empNo' required> ");
+        out.println("<input type='submit' value='Find'>");
+        out.println("</form>");
+        out.println("<br><a href='" + base + "/home'>Home</a>");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String base = req.getContextPath();
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo"));
+            Employee e = dao.findRecord(empNo);
+
+            if (e != null) {
+                out.println("<h4>Result</h4>");
+                out.println("<table border='1' cellpadding='6' cellspacing='0'>");
+                out.println("<tr><th>EmpNo</th><th>EmpName</th><th>EmpSal</th></tr>");
+                out.println("<tr><td>" + e.getEmpNo() + "</td><td>" + e.getEmpName() + "</td><td>" + String.format("%.2f", e.getEmpSal()) + "</td></tr>");
+                out.println("</table>");
+            } else {
+                out.println("<p>No employee found with EmpNo " + req.getParameter("empNo") + ".</p>");
+            }
+        } catch (SQLException | NumberFormatException e) {
+            out.println("<p style='color:red'>Error: " + e.getMessage() + "</p>");
+        }
+        out.println("<br><a href='" + base + "/find'>Find Again</a> | <a href='" + base + "/home'>Home</a>");
+    }
+}

@@ -1,0 +1,8 @@
+ArrayList class
+===============
+It is implementation of List interface
+It creates and uses resizable array of type E to keep elements.Initial size of the array is 10
+
+newCapacity=oldCapacity+(oldCapacity/2);
+
+int newCapacity = oldCapacity + (oldCapacity >> 1);

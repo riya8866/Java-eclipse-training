@@ -1,0 +1,21 @@
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+
+public class Test {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		 Predicate<String> isLongWord = str -> str.length() > 5;
+
+	        System.out.println(isLongWord.test("Hello"));      // Output: false
+	        System.out.println(isLongWord.test("Functional")); // Output: true
+
+	        
+	        Consumer<String> printUpper = str -> System.out.println(str.toUpperCase());
+
+	        printUpper.accept("hello world");  // Output: HELLO WORLD
+
+	}
+
+}

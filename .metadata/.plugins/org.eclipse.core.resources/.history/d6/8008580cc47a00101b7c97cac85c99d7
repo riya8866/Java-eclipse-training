@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Employee CRUD App</title>
+</head>
+<body>
+    <h1>Welcome to Employee CRUD Application</h1>
+    <ul>
+        <li><a href="home">Home Page</a></li>
+        <li><a href="add">Add Employee</a></li>
+        <li><a href="view">View All Employees</a></li>
+        <li><a href="find">Find Employee</a></li>
+        <li><a href="update">Update Employee</a></li>
+        <li><a href="delete">Delete Employee</a></li>
+    </ul>
+</body>
+</html>

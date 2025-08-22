@@ -1,0 +1,47 @@
+package com.train.basic.servlet;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.SQLException;
+
+@WebServlet("/addEmployee")
+public class AddEmployee extends HttpServlet {
+    private EmployeeDao dao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            dao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("Failed to init DAO", e);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo"));
+            String empName = req.getParameter("empName");
+            double empSal = Double.parseDouble(req.getParameter("empSal"));
+
+            Employee e = new Employee(empNo, empName, empSal);
+            String result = dao.addRecord(e);
+
+            out.println("<h3>" + result + "</h3>");
+        } catch (SQLException | NumberFormatException e) {
+            out.println("<p style='color:red'>Error: " + e.getMessage() + "</p>");
+        }
+        out.println("<br><a href='home.html'>Home</a> | <a href='viewEmployees'>View Employees</a>");
+    }
+}

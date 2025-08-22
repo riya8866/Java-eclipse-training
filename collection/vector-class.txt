@@ -1,0 +1,11 @@
+Vector class
+=============
+It is implementation of List interface
+It was ointroduces in JDK1.0
+It is a synchronized class
+It creates and uses resizable array of size 10 type E top keep elements
+
+Stack class
+===========
+It is child of Vector class
+It can be used as vector as well as stack

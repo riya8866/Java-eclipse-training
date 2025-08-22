@@ -1,0 +1,53 @@
+<%@ page import="java.util.List, com.train.basic.model.Employee" %>
+<%
+    List<Employee> list = (List<Employee>) request.getAttribute("list");
+%>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <style>
+        button { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
+        .red { background-color: red; color: white; }
+        .green { background-color: green; color: white; }
+    </style>
+</head>
+<body>
+    <h2>All Employees</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Emp No</th>
+            <th>Emp Name</th>
+            <th>Emp Salary</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        <%
+            if (list != null) {
+                for (Employee emp : list) {
+        %>
+        <tr>
+            <td><%= emp.getEmpNo() %></td>
+            <td><%= emp.getEmpName() %></td>
+            <td><%= emp.getEmpSal() %></td>
+            <td>
+                <form action="EmployeeServlet" method="get">
+                    <input type="hidden" name="action" value="edit"/>
+                    <input type="hidden" name="empNo" value="<%= emp.getEmpNo() %>"/>
+                    <button type="submit" class="green">Update</button>
+                </form>
+            </td>
+            <td>
+                <form action="EmployeeServlet" method="get">
+                    <input type="hidden" name="action" value="delete"/>
+                    <input type="hidden" name="empNo" value="<%= emp.getEmpNo() %>"/>
+                    <button type="submit" class="red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <% } } %>
+    </table>
+    <br>
+    <a href="index.jsp">Back</a>
+</body>
+</html>

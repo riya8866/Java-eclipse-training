@@ -1,0 +1,35 @@
+Set interface
+=============
+It is child of Collection interface
+Implementation of Set interface called set collection
+
+Key features
+============
+1. Duplicacy of elements are not allowed
+2. Single null allowed
+3. By default unordered
+4. No index based methods
+
+Set interface has following two implementation class and one sub interface
+
+1. HashSet class
+2. LinkedHahSet class
+3. SortedSet interfce
+
+HashSet class
+=============
+It is an implementation of Set interface
+It is backed by HashMap class. It means it creates and used instance of HashMap class to keep elements
+Elements in this collection will be bydefault unordered
+
+
+
+
+
+
+
+
+
+
+
+

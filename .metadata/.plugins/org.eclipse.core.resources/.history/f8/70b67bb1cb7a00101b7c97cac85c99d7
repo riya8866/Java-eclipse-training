@@ -1,0 +1,22 @@
+<%@ page import="com.train.basic.model.Employee" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Employee</title>
+</head>
+<body>
+    <h2>Update Employee</h2>
+    <%
+        Employee emp = (Employee) request.getAttribute("employee");
+    %>
+    <form action="EmployeeServlet" method="post">
+        <input type="hidden" name="action" value="update">
+        <label>Emp No:</label><input type="text" name="empNo" value="<%= emp.getEmpNo() %>" readonly><br>
+        <label>Emp Name:</label><input type="text" name="empName" value="<%= emp.getEmpName() %>" required><br>
+        <label>Emp Salary:</label><input type="text" name="empSal" value="<%= emp.getEmpSal() %>" required><br>
+        <button type="submit">Update Record</button>
+    </form>
+    <br>
+    <a href="EmployeeServlet?action=view">Back</a>
+</body>
+</html>

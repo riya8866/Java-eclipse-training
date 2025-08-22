@@ -1,0 +1,121 @@
+package com.train.basic.controller;
+
+import com.train.basic.dao.EmployeeDao;
+import com.train.basic.dao.EmployeeDaoImpl;
+import com.train.basic.model.Employee;
+
+
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/EmployeeServlet")
+public class EmployeeServlet extends HttpServlet {
+
+    private EmployeeDao employeeDao;
+
+    @Override
+    public void init() throws ServletException {
+        try {
+            employeeDao = new EmployeeDaoImpl();
+        } catch (Exception e) {
+            throw new ServletException("DAO init failed", e);
+        }
+    }
+
+    // Read-only routes (list + open edit page). Also accept delete via GET if you kept it that way.
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String action = req.getParameter("action");
+        if (action == null) action = "index";
+
+        switch (action) {
+            case "view":
+                handleView(req, resp);
+                break;
+            case "edit":
+                handleEdit(req, resp);
+                break;
+            case "delete": // optional: allow delete via GET
+                try {
+                    int empNo = Integer.parseInt(req.getParameter("empNo"));
+                    employeeDao.deleteRecord(empNo);
+                } catch (Exception ex) {
+                    req.setAttribute("error", ex.getMessage());
+                }
+                resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+                break;
+            default:
+                req.getRequestDispatcher("index.jsp").forward(req, resp);
+        }
+    }
+
+    // Mutating routes (add/update/delete)
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        String action = req.getParameter("action");
+        if (action == null) action = "";
+
+        try {
+            switch (action) {
+                case "add": {
+                    int empNo = Integer.parseInt(req.getParameter("empNo"));
+                    String empName = req.getParameter("empName");
+                    double empSal = Double.parseDouble(req.getParameter("empSal"));
+                    employeeDao.addRecord(new Employee(empNo, empName, empSal));
+                    break;
+                }
+                case "update": {
+                    int empNo = Integer.parseInt(req.getParameter("empNo"));
+                    String empName = req.getParameter("empName");
+                    double empSal = Double.parseDouble(req.getParameter("empSal"));
+                    employeeDao.updateRecord(new Employee(empNo, empName, empSal));
+                    break;
+                }
+                case "delete": { // if you convert Delete button to POST
+                    int empNo = Integer.parseInt(req.getParameter("empNo"));
+                    employeeDao.deleteRecord(empNo);
+                    break;
+                }
+                default:
+                    // fall back to GET
+                    doGet(req, resp);
+                    return;
+            }
+        } catch (SQLException | NumberFormatException e) {
+            req.setAttribute("error", e.getMessage());
+        }
+
+        // Always refresh list after a mutation
+        resp.sendRedirect(req.getContextPath() + "/EmployeeServlet?action=view");
+    }
+
+    private void handleView(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            List<Employee> list = employeeDao.findAllRecord();
+            req.setAttribute("list", list);
+        } catch (SQLException e) {
+            req.setAttribute("error", e.getMessage());
+        }
+        req.getRequestDispatcher("index.jsp").forward(req, resp);
+    }
+
+    private void handleEdit(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        try {
+            int empNo = Integer.parseInt(req.getParameter("empNo"));
+            Employee e = employeeDao.findRecord(empNo);
+            req.setAttribute("employee", e);
+        } catch (SQLException | NumberFormatException e) {
+            req.setAttribute("error", e.getMessage());
+        }
+        req.getRequestDispatcher("update.jsp").forward(req, resp);
+    }
+}
